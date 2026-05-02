@@ -20,7 +20,16 @@ export default function LoginScreen({ navigation }) {
             await AsyncStorage.setItem('userToken', response.data.token);
             await AsyncStorage.setItem('username', response.data.username);
             await AsyncStorage.setItem('userRole', response.data.role || 'sales');
-            navigation.replace('Dashboard', { role: response.data.role || 'sales' });
+            
+            // Route based on user role
+            const userRole = response.data.role || 'sales';
+            if (userRole === 'sales') {
+                // Sales staff goes to Sales Dashboard
+                navigation.replace('SalesDashboard', { role: userRole });
+            } else if (userRole === 'admin') {
+                // Admin goes to Customer Management Dashboard
+                navigation.replace('Dashboard', { role: userRole });
+            }
         } catch (error) {
             Alert.alert('Login Failed', error.response?.data?.message || 'Server error');
         } finally {

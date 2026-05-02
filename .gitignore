@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+*.pid
+*.backup*
+*.bak
+.expo/
+.expo-test-dist*/
+dist/
+build/

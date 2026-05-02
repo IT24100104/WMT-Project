@@ -146,6 +146,9 @@ export default function DashboardScreen({ navigation, route }) {
                         <TouchableOpacity onPress={() => navigation.navigate('SegmentRules')} style={styles.headerBtn}>
                             <Text style={styles.headerBtnText}>⚙️ Rules</Text>
                         </TouchableOpacity>
+                        <TouchableOpacity onPress={() => navigation.navigate('Notifications')} style={styles.headerBtn}>
+                            <Text style={styles.headerBtnText}>Notifications</Text>
+                        </TouchableOpacity>
                     </View>
                 )}
             </View>
@@ -163,6 +166,15 @@ export default function DashboardScreen({ navigation, route }) {
                         <Text style={styles.createBtnText}>+ New</Text>
                     </TouchableOpacity>
                 )}
+            </View>
+
+            <View style={styles.moduleButtonBar}>
+                <TouchableOpacity onPress={() => navigation.navigate('Reviews')} style={styles.moduleBtn}>
+                    <Text style={styles.moduleBtnText}>Reviews</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('Notifications')} style={styles.moduleBtn}>
+                    <Text style={styles.moduleBtnText}>Review Alerts</Text>
+                </TouchableOpacity>
             </View>
 
             {dashboardData && <PieChartComponent data={dashboardData.pieChartData} />}
@@ -229,6 +241,9 @@ const styles = StyleSheet.create({
     searchBar: { flex: 1, backgroundColor: '#2A2A35', color: '#fff', borderRadius: 8, paddingHorizontal: 15, height: 45 },
     createBtn: { backgroundColor: '#7C4DFF', justifyContent: 'center', paddingHorizontal: 15, borderRadius: 8 },
     createBtnText: { color: '#fff', fontWeight: 'bold' },
+    moduleButtonBar: { flexDirection: 'row', gap: 10, marginBottom: 15 },
+    moduleBtn: { flex: 1, backgroundColor: '#1E1E24', padding: 12, borderRadius: 8, alignItems: 'center' },
+    moduleBtnText: { color: '#fff', fontSize: 13, fontWeight: '700' },
     listContainer: { flex: 1 },
     listTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold', marginBottom: 10 }
 });

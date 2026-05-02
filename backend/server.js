@@ -11,11 +11,14 @@ const customerRoutes = require('./routes/customerRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const ruleRoutes = require('./routes/ruleRoutes');
 const userRoutes = require('./routes/userRoutes');
+const salesRoutes = require('./routes/salesRoutes');
 const inventoryAuthRoutes = require('./routes/inventoryAuthRoutes');
 const inventoryUserRoutes = require('./routes/inventoryUserRoutes');
 const inventoryProductRoutes = require('./routes/inventoryProductRoutes');
 const inventorySupplierRoutes = require('./routes/inventorySupplierRoutes');
 const inventoryNotificationRoutes = require('./routes/inventoryNotificationRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const reviewNotificationRoutes = require('./routes/reviewNotificationRoutes');
 
 const app = express();
 
@@ -31,11 +34,14 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/rules', ruleRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/sales', salesRoutes);
 app.use('/api/inventory/auth', inventoryAuthRoutes);
 app.use('/api/inventory/users', inventoryUserRoutes);
 app.use('/api/inventory/products', inventoryProductRoutes);
 app.use('/api/inventory/suppliers', inventorySupplierRoutes);
 app.use('/api/inventory/notifications', inventoryNotificationRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/review-notifications', reviewNotificationRoutes);
 
 // Database and Server
 const PORT = process.env.PORT || 5000;
